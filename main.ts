@@ -8,8 +8,11 @@ import { join } from "node:path";
 const ENTRY =
   "My alarm and I had a disagreement; it rang, I negotiated, and we settled on Thursday.";
 
-if (ENTRY.length < 1 || ENTRY.length > 160) {
-  throw new Error(`ENTRY must be 1–160 characters, got ${ENTRY.length}`);
+// Gate: entry.txt must be 1-MAX_CHARS characters, not only whitespace.
+const MAX_CHARS = 160;
+
+if (ENTRY.length < 1 || ENTRY.length > MAX_CHARS) {
+  throw new Error(`ENTRY must be 1–${MAX_CHARS} characters, got ${ENTRY.length}`);
 }
 if (!ENTRY.trim()) {
   throw new Error("ENTRY must not be only whitespace");
